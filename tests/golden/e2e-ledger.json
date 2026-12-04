@@ -1,0 +1,125 @@
+{
+  "files": [
+    {
+      "dir": "db/migrations",
+      "path": "20260101000000_init.sql",
+      "sha256": "9ddb94fc0ec7b50674b11f369d1b021544a4eef5248aaa82bcfdd4ff2c503c77"
+    },
+    {
+      "dir": "db/test-fixtures",
+      "path": "20260101500000_helpers.sql",
+      "sha256": "60715087368b0cce78dddc8bf6570a96d53cad80cb38728f66405d0428ac0693"
+    },
+    {
+      "dir": "db/migrations",
+      "path": "20260102000000_harden.sql",
+      "sha256": "c1bc51902cbad21c37031c6d3180eb5b42289dfae78152768f1eb82ba8e2f07e"
+    },
+    {
+      "dir": "db/test-fixtures",
+      "path": "20260103000000_cleanup.sql",
+      "sha256": "abc5aa70bdb1972b6510697dbdc55ba1a64bbcb180c26008d2572b249400e720"
+    }
+  ],
+  "format": "pg-history-replay/ledger@1",
+  "functions": [
+    {
+      "argTypes": [
+        "bigint"
+      ],
+      "bodySha256": "f78868eb4e9cda5660c8fe9ed852eb2a7a052824d7c00c2048ea218118a2db4f",
+      "config": {
+        "search_path": [
+          "pg_catalog",
+          "pg_temp"
+        ]
+      },
+      "history": [
+        {
+          "file": "db/migrations/20260101000000_init.sql",
+          "line": 2,
+          "op": "create"
+        },
+        {
+          "file": "db/migrations/20260102000000_harden.sql",
+          "line": 1,
+          "op": "alter"
+        }
+      ],
+      "kind": "function",
+      "language": "sql",
+      "leakproof": false,
+      "name": "current_owner",
+      "owner": null,
+      "parallel": "unsafe",
+      "returns": "uuid",
+      "schema": "app",
+      "security": "definer",
+      "signature": "app.current_owner(bigint)",
+      "strict": false,
+      "volatility": "stable"
+    },
+    {
+      "argTypes": [
+        "integer",
+        "text"
+      ],
+      "bodySha256": "dd61a75e9cf66e55f847ae2d04b3467b8241e68f93ea372bcb56e7233faa5958",
+      "config": {},
+      "history": [
+        {
+          "file": "db/test-fixtures/20260103000000_cleanup.sql",
+          "line": 2,
+          "op": "create"
+        }
+      ],
+      "kind": "function",
+      "language": "sql",
+      "leakproof": false,
+      "name": "make_item",
+      "owner": null,
+      "parallel": "unsafe",
+      "returns": "integer",
+      "schema": "app",
+      "security": "invoker",
+      "signature": "app.make_item(integer, text)",
+      "strict": false,
+      "volatility": "immutable"
+    },
+    {
+      "argTypes": [],
+      "bodySha256": "1aa2a45ea7c92f1249b2ace0b6dfa1b5bc4c0594119469a3d9ddf086ac21a51d",
+      "config": {},
+      "history": [
+        {
+          "file": "db/migrations/20260101000000_init.sql",
+          "line": 5,
+          "op": "create"
+        },
+        {
+          "file": "db/migrations/20260102000000_harden.sql",
+          "line": 2,
+          "op": "replace"
+        }
+      ],
+      "kind": "function",
+      "language": "plpgsql",
+      "leakproof": false,
+      "name": "touch",
+      "owner": null,
+      "parallel": "unsafe",
+      "returns": "trigger",
+      "schema": "app",
+      "security": "invoker",
+      "signature": "app.touch()",
+      "strict": false,
+      "volatility": "volatile"
+    }
+  ],
+  "ledgerSha256": "065e5545d3970d9046293f4d840c63e494959543cf77ceadd7cea559c69365c9",
+  "onDuplicate": "error",
+  "order": "interleave",
+  "refusals": [],
+  "skipped": [],
+  "warnings": []
+}

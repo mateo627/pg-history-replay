@@ -1,0 +1,35 @@
+{
+  "name": "pg-history-replay",
+  "version": "0.1.0",
+  "description": "Deterministic replay of PostgreSQL function history (CREATE, ALTER FUNCTION ... SET, DROP, in-place rewrites) across ordered migration folders, with fail-closed refusals for hidden or dynamic DDL.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mateo Cafferata",
+  "bin": {
+    "pg-history-replay": "src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/replay.mjs",
+    "./splitter": "./src/splitter.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "FAILURE_MODES.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/replay.test.mjs",
+    "mutation-test": "node tests/mutation-test.mjs"
+  },
+  "keywords": [
+    "postgresql",
+    "migrations",
+    "functions",
+    "replay",
+    "testing"
+  ]
+}
